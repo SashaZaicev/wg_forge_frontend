@@ -13,3 +13,10 @@ test('development API returns each original fixture', async t => {
     assert.deepEqual(await response.json(), JSON.parse(readFileSync('data/' + file + '.json')));
   }
 });
+
+test('production HTML loads the original bundle path and app entry', () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  assert.match(html, /id="app"/);
+  assert.match(html, /src="\/bundle\.js"/);
+  assert.match(readFileSync('dist/bundle.js','utf8'), /Hello WG Forge/);
+});

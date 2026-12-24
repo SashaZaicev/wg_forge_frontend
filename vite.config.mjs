@@ -1,6 +1,15 @@
 import { readFileSync } from 'node:fs';
 
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const webpack = createRequire(import.meta.url)('./webpack.config.js');
+
 export default {
+  root: fileURLToPath(new URL('./src', import.meta.url)),
+  build: {
+    outDir: webpack.output.path,
+    rollupOptions: { output: { entryFileNames: webpack.output.filename } }
+  },
   plugins: [{
     name: 'local-api-fixtures',
     configureServer(server) {
